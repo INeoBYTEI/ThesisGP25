@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141318">
+  <meta name="description" content="Hexmachia — a thesis on technical art, game feel, and gameplay clarity by Neo Lawrence Garcia Velazco.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="HEXMACHIA — Thesis Report">
+  <meta property="og:description" content="How can Technical Art be leveraged for clarity in Game Production?">
+  <title>HEXMACHIA · Thesis Report</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="media.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#introduction">Skip to report</a>
+  <div class="page">
+    <header class="intro-header">
+      <div class="mini-sigil" aria-hidden="true"><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1"><circle cx="36" cy="36" r="33"/><circle cx="36" cy="36" r="25"/><path d="M36 10 58.5 49H13.5Z M36 62 13.5 23h45Z"/><circle cx="36" cy="36" r="4" fill="currentColor"/></svg></div>
+      <p class="kicker">THESIS REPORT <span aria-hidden="true">·</span> YRGO GP25 <span aria-hidden="true">·</span> 2026</p>
+      <h1>HEXMACHIA</h1>
+      <p class="subtitle">Technical Art &amp; Gameplay Clarity</p>
+      <div class="title-divider" aria-hidden="true"><span>✦</span></div>
+      <p class="author">Neo Lawrence Garcia Velazco <span aria-hidden="true">·</span> Game Creator: Programmer</p>
+      <p class="research-question">“How can Technical Art be leveraged for clarity in Game Production?”</p>
+    </header>
+    <nav class="chapter-nav" aria-label="Report chapters">
+      <a href="#introduction"><span>01</span> Introduction</a>
+<a href="#research-question"><span>02</span> Research Question</a>
+<a href="#research"><span>03</span> Research</a>
+<a href="#technical-breakdown"><span>04</span> Technical Breakdown</a>
+<a href="#results"><span>05</span> Results</a>
+<a href="#reflection"><span>06</span> Reflection</a>
+    </nav>
+    <main class="paper" id="report">
+<section class="chapter" id="introduction" aria-labelledby="title-introduction">
+<h2 class="chapter-title" id="title-introduction"><span class="chapter-no" aria-hidden="true">01</span><span class="chapter-name">Introduction</span></h2>
+<h3 id="overview">Overview</h3>
+<p>My name is Neo Garcia Velazco, and my area of expertise and interest lies within Game Feel. To further develop my skills and understanding within the subject, I have taken to investigating the following research question:</p>
+<blockquote><p>&quot;How can Technical Art be leveraged for clarity in Game Production?&quot;</p></blockquote>
+<p>This report aims to provide an in-depth technical breakdown of the role of Technical Art throughout the project&#x27;s development. Which tools, techniques, and solutions were used during production? How did they contribute to visual clarity, gameplay readability, and player feedback? And what challenges or obstacles came up along the way?</p>
+<p>The game, Hexmachia, is an online 1v1 arena shooter developed using Unreal Engine 5.8.3. Along with the game engine, several external programs were used to supplement the creation of graphical assets. These included ZBrush and Blender for 3D modeling and character rigging, Krita for 2D graphics and UI, and Cascadeur for character animation.</p>
+<p>The project&#x27;s main inspiration is FromSoftware&#x27;s Armored Core VI: Fires of Rubicon, particularly its fast-paced combat and ranked 1v1 multiplayer battles. However, instead of giant mechs, Hexmachia takes a more fantastical approach with witches and magic.</p>
+<p>The idea was to recreate a similar feeling of fast-paced combat, where players can equip different weapons, or in our case spells, and use them in combination with one another. Each player has four equipment slots, one for each arm and two on their back.</p>
+<p>For my part in the project, I was primarily responsible for the spell combat system, VFX, animation, and several UI elements. This gave me the opportunity to work with different aspects of Technical Art and investigate how they could contribute to the overall gameplay experience.</p>
+<p>One of the challenges with a game like Hexmachia is that there can be a lot happening on screen at once. Players are moving around, firing spells, charging attacks, and taking damage, all while trying to keep track of their opponent.</p>
+<p>With all these different effects and gameplay elements happening simultaneously, it becomes important that players can still understand what is going on.</p>
+<p>For example, players should be able to recognize whether their attacks have hit, what kind of spell their opponent is using, whether their shield has broken, or if a powerful attack is being charged. These are some of the things I wanted to explore throughout the project.</p>
+</section>
+<section class="chapter" id="research-question" aria-labelledby="title-research-question">
+<h2 class="chapter-title" id="title-research-question"><span class="chapter-no" aria-hidden="true">02</span><span class="chapter-name">Research Question</span></h2>
+<h3 id="defining-the-question">Defining the Question</h3>
+<blockquote><p>&quot;How can Technical Art be leveraged for clarity in Game Production?&quot;</p></blockquote>
+<p>To begin with, let us define what Technical Art actually entails.</p>
+<p>Technical Art acts as a bridge between art and programming. It combines the technical aspects of game development with the artistic ones, allowing developers to create tools, effects, and systems that support the game&#x27;s visual presentation.</p>
+<p>However, Technical Art is not necessarily just about making things look good. It can also serve a functional purpose.</p>
+<p>In the context of this research, clarity primarily refers to the player&#x27;s ability to interpret visual information, recognize gameplay events, and understand the consequences of their actions.</p>
+<p>This can be achieved through several different methods, such as VFX, animations, UI elements, shaders, and other forms of visual feedback.</p>
+<p>For example, when a player fires a projectile, they should be able to follow its movement and understand where it is going. When the projectile hits something, there should be some form of feedback communicating that the attack connected.</p>
+<p>Similarly, if an opponent is charging a powerful attack, the player should ideally be able to recognize that something is about to happen and react accordingly.</p>
+<p>These are all examples of information that can be communicated through Technical Art.</p>
+<h3 id="why-does-it-matter">Why Does It Matter?</h3>
+<p>In a fast-paced action game, players often have very little time to process information.</p>
+<p>They need to make decisions quickly, and those decisions are based on what they can see and understand.</p>
+<p>This becomes especially important in competitive games where recognizing an attack or reacting to an opponent&#x27;s actions can determine the outcome of a fight.</p>
+<p>A lack of clarity can lead to situations where players are unsure why they took damage, whether their attacks connected, or what their opponent is doing.</p>
+<p>This can become frustrating, especially when the game relies heavily on reaction time and quick decision-making.</p>
+<p>At the same time, we do not necessarily want to sacrifice the visual spectacle of the game just to make everything easier to read.</p>
+<p>After all, a large part of the appeal of magical combat is the effects themselves.</p>
+<p>The challenge became finding a balance between making something visually impressive and making sure that it still communicates the information that players need.</p>
+<p>For Hexmachia, I wanted to investigate how we could achieve this balance through different Technical Art techniques.</p>
+<p>The investigation would primarily focus on visual effects, UI, animation, and gameplay feedback, using the systems developed during production as practical examples.</p>
+<p>Due to the eight-week timeframe, the research would be limited to the features and systems we managed to develop during the project.</p>
+</section>
+<section class="chapter" id="research" aria-labelledby="title-research">
+<h2 class="chapter-title" id="title-research"><span class="chapter-no" aria-hidden="true">03</span><span class="chapter-name">Research</span></h2>
+<h3 id="armored-core-vi">Armored Core VI</h3>
+<figure class="media" data-media-key="research-ac6" data-caption="Armored Core VI screenshot showing a battle between two mechs.">
+  <div class="media-frame"><div class="media-empty" role="note">Illustration · page 5</div></div>
+  <figcaption><span class="figure-index">FIG. 01</span> Armored Core VI — combat reference</figcaption>
+</figure>
+<p>Since Armored Core VI was our main inspiration, I began by playing and analyzing its combat system, particularly the different types of attacks and how the game communicates information to the player.</p>
+<p>During my analysis, I identified several different attack categories:</p>
+<ul>
+<li>Standard projectiles</li><li>Homing projectiles</li><li>Melee attacks</li><li>Charged attacks</li></ul>
+<p>These categories became a starting point for planning the different spells we wanted to implement in Hexmachia.</p>
+<p>Something I found particularly interesting about Armored Core VI was the amount of information being presented to the player during combat.</p>
+<p>There are projectiles flying around, explosions, movement effects, targeting indicators, and different UI elements displaying information about the player&#x27;s current state.</p>
+<p>Despite all this, the game provides several ways for players to understand what is happening.</p>
+<p>The targeting system was particularly interesting to us, as it allows players to focus on their opponent while maneuvering around the arena.</p>
+<p>For Hexmachia, we wanted to implement a similar lock-on system, allowing players to focus more on movement, positioning, and spell combinations rather than constantly having to manually aim at their opponent.</p>
+<p>This also meant that our targeting reticle and HUD would become important parts of the gameplay experience.</p>
+<h3 id="magic-vfx-references">Magic VFX References</h3>
+<figure class="media" data-media-key="research-magic" data-caption="Colorful magical attacks in a fantasy game.">
+  <div class="media-frame"><div class="media-empty" role="note">Illustration · page 6</div></div>
+  <figcaption><span class="figure-index">FIG. 02</span> Magic combat VFX reference</figcaption>
+</figure>
+<p>For the visual effects, I gathered references from Black Desert Online’s magic-based classes as well as spell vfx from Path of Exile 2 and No Rest for The Wicked.</p>
+<p>These games have large varieties of magical abilities, which made them useful references when exploring different styles of spell effects.</p>
+<p>For Hexmachia, we had decided on four different schools of magic:</p>
+<p><strong>Blood Magic, Burning Bone, Constellation Magic, and Oracle Cards.</strong></p>
+<p>Each school would have its own visual identity while still fitting into the overall art direction of the game.</p>
+<p>I wanted the different spells to be visually distinct from one another, both for aesthetic reasons and to make them easier to recognize during gameplay.</p>
+<p>This meant experimenting with different colors, shapes, materials, and particle effects.</p>
+<p>Even if the two spells have similar functionality, their visual presentation should help communicate that they are different attacks.</p>
+<h3 id="technical-research">Technical Research</h3>
+<p>Alongside the visual research, I also had to familiarize myself with several technical systems in Unreal Engine.</p>
+<p>One of these was the Gameplay Ability System, or GAS.</p>
+<p>Since Hexmachia would feature several different spells and abilities with varying behaviors, GAS seemed like a suitable system to investigate.</p>
+<p>I also spent time researching animation workflows in Cascadeur, particularly how to retarget animations to different character rigs and integrate them into Unreal Engine.</p>
+<p>For VFX, I primarily used Unreal Engine&#x27;s Niagara system and Material Editor and Kitbashing some ready-made assets to create new and unique ones.</p>
+<p>Niagara allowed me to create particle effects for projectiles, trails, and explosions, while the Material Editor was used to create and modify shaders.</p>
+<p>These tools gave me a lot of control over how the effects behaved and how they appeared during gameplay.</p>
+<p>Not all the research went according to plan, however.</p>
+<p>Early in development, we also investigated using Angelscript. Unfortunately, the installation and setup process turned out to be much more demanding than anticipated.</p>
+<p>Building a custom Unreal Engine editor with Angelscript required over 330 GB of storage and more than ten hours of build time.</p>
+<p>Creating a distributable build would require even more resources.</p>
+<p>Since only my computer successfully completed the initial build, we eventually decided to scrap the idea and continue working with Blueprints instead.</p>
+<p>While this was not directly related to my research question, it was still an important lesson in production.</p>
+<p>Sometimes a technically interesting solution simply is not worth the time and resources required to implement it, especially when working within a limited timeframe.</p>
+</section>
+<section class="chapter" id="technical-breakdown" aria-labelledby="title-technical-breakdown">
+<h2 class="chapter-title" id="title-technical-breakdown"><span class="chapter-no" aria-hidden="true">04</span><span class="chapter-name">Technical Breakdown</span></h2>
+<h3 id="4-1-spell-combat-system">4.1 Spell Combat System</h3>
+<figure class="media" data-media-key="combat-blueprint" data-caption="Hexmachia targeting reticle and HUD over the opponent in a foggy arena.">
+  <div class="media-frame"><div class="media-empty" role="note">Illustration · page 9</div></div>
+  <figcaption><span class="figure-index">FIG. 03</span> Early targeting system and combat HUD</figcaption>
+</figure>
+<p>One of my first responsibilities was establishing the foundation for the spell combat system.</p>
+<p>In order to get a test environment for my spell vfx early I began creating a Blueprint Component called BPC_SpellCombat, which would handle different aspects of spellcasting.</p>
+<p>Alongside this, I began implementing the first version lock-on targeting system using Blueprints.</p>
+<p>The initial implementation was fairly rudimentary, but it provided the foundation we needed to continue developing the combat.</p>
+<p>Since the game was designed around fast-paced 1v1 combat, the targeting system was an important part of the experience.</p>
+<p>It would allow players to maintain their focus on their opponent while moving around the arena and it would provide the tracking target for homing projectiles.</p>
+<p>This would also later influence the design of the aiming reticle and HUD inspired directly from Armored Core 6’s UI HUD.</p>
+<h3 id="4-2-projectile-vfx">4.2 Projectile VFX</h3>
+<figure class="media" data-media-key="spell-schools" data-caption="Three occult-framed magical graphics in green, red, and yellow.">
+  <div class="media-frame"><div class="media-empty" role="note">Illustration · page 10</div></div>
+  <figcaption><span class="figure-index">FIG. 04</span> Visual identities for different schools of magic</figcaption>
+</figure>
+<p>Once the basic projectile functionality was working, I began creating visual effects for the different schools of magic.</p>
+<p>My goal was to create at least one projectile for each school.</p>
+<p>I started experimenting with different particle effects, meshes, materials, and colors to establish their individual identities.</p>
+<p>The Blood Projectile’s main color identity was red and the projectiles would be shot out in quick succession like a machine gun. So I made the projectiles small sharp needles of blood that trailed crimson droplets and ribbons.</p>
+<p>For Burning Bone, the main color was a sickly green inspired by Path of Exile 2’s Bonestorm spell. I created a bone shard projectile with a mesh in the shape of a sharp bone fragment with a green flame trail. The corresponding impact effect made the projectile burst and leave bone shards where it landed.</p>
+<p>Constellation Magic’s color identity was primarily a celestial yellow. I created a star projectile with wispy trails that had a purple-yellow gradient. Which I later expanded with additional effects and an explosion since the spell would behave like a homing missile barrage.</p>
+<p>Oracle Cards were purple and the projectile had a spinning card mesh and left glowing arcs that made it look like it was spinning through the air while it was traveling.</p>
+<h4 id="projectile-visibility">Projectile Visibility</h4>
+<figure class="media" data-media-key="projectile-visibility" data-caption="Projectile effects being tested against the reflective water environment.">
+  <div class="media-frame"><div class="media-empty" role="note">Illustration · page 11</div></div>
+  <figcaption><span class="figure-index">FIG. 05</span> Projectile readability against the arena environment</figcaption>
+</figure>
+<p>During development, I noticed that some projectiles were not particularly visible against the environment.</p>
+<p>To address this, I made several adjustments to the vfx’s appearance. Particularly, the blood projectile and the bone shards.</p>
+<p>I changed the colors of the trails, made the projectile meshes more visible, and adjusted the overall effect to give it a more distinct identity.</p>
+<p>What I found interesting was how much the surrounding environment influenced the visibility of the projectile.</p>
+<p>An effect that looks perfectly fine in isolation might not be as readable when placed in an actual gameplay environment.</p>
+<p>The lighting, background colors, movement, and other effects all influence how easily the player can see it.</p>
+<p>This made me realize that creating readable effects involves more than just making the individual effect look good.</p>
+<p>It also requires considering the context in which it will be used.</p>
+<h4 id="trails">Trails</h4>
+<p>Another issue I encountered was related to projectile trails.</p>
+<p>Initially, when a projectile hit something, the projectile actor would be destroyed along with its visual effects.</p>
+<p>This meant that the trail would disappear immediately upon impact.</p>
+<p>While this worked from a gameplay perspective, visually it looked rather abrupt.</p>
+<p>The trail would simply vanish instead of naturally fading away.</p>
+<p>To fix this, I reworked the projectile trail logic so that the effect could finish its remaining lifetime after the projectile had hit something.</p>
+<p>This allowed the trail to fade away more naturally rather than disappearing immediately.</p>
+<p>Although it was a relatively small change, it made the projectile feel more polished.</p>
+<p>It also taught me something useful about separating gameplay functionality from visual presentation.</p>
+<p>Just because a gameplay object has finished its purpose does not necessarily mean its visual effects should disappear immediately.</p>
+<p>Sometimes allowing an effect to continue for a short moment can make the transition feel much smoother.</p>
+<h3 id="4-3-environment-and-lighting">4.3 Environment and Lighting</h3>
+<figure class="media" data-media-key="environment-lighting" data-caption="Ruined stone structures standing in a shallow water arena beneath a pink sky.">
+  <div class="media-frame"><div class="media-empty" role="note">Illustration · page 13</div></div>
+  <figcaption><span class="figure-index">FIG. 06</span> Arena environment and lighting study</figcaption>
+</figure>
+<p>Now, speaking of the environment and how it influenced the vfx. Alongside the combat systems, I also made several changes to the environment and lighting.</p>
+<p>I experimented with different environment assets, including ruins and cave assets, and adjusted the scene settings to better suit the game&#x27;s visual direction.</p>
+<p>Some of the asset packs we experimented with were eventually discarded.</p>
+<p>What became apparent during this process was that the environment could have a significant impact on the readability of the effects.</p>
+<p>For example, an effect with a bright color might be clearly visible in a darker environment but become less noticeable against a similarly colored background.</p>
+<p>This meant that adjusting the VFX alone was not always enough.</p>
+<p>Sometimes changing the lighting or the environment could help improve the overall presentation.</p>
+<p>For a game like Hexmachia, where players are constantly moving and firing spells, the environment also needs to support the action rather than compete with it.</p>
+<h3 id="4-4-explosion-effects">4.4 Explosion Effects</h3>
+<p>Another system I worked on was a base explosion Blueprint called BP_Master_Explosion.</p>
+<p>Initially, it was primarily responsible for spawning explosion effects.</p>
+<p>However, as development continued, I expanded its functionality to also handle damage.</p>
+<p>I also reorganized the Blueprint to make its structure cleaner and easier to work with.</p>
+<p>Later, I added support for separate visual effects depending on whether the explosion occurred in midair or against the ground.</p>
+<p>The idea was that different situations should produce different visual responses.</p>
+<p>For example, an explosion hitting the water could produce effects that interact with the environment, while an explosion occurring in the air would not necessarily need the same presentation.</p>
+<p>I also created water splash effects for characters and explosions.</p>
+<p>These effects were intended to make the environment feel more responsive to what was happening during combat.</p>
+<p>However, environmental effects also introduce additional visual information.</p>
+<p>This meant I had to consider how they would interact with the spell effects and whether they would contribute to or distract from the action.</p>
+<p>The explosion system was also an example of how reusable Blueprints can make development more manageable.</p>
+<p>Rather than creating entirely separate systems for every explosion, having a shared foundation allowed me to reuse functionality while changing the visual presentation.</p>
+<h3 id="4-5-shotgun-and-projectile-patterns">4.5 Shotgun and Projectile Patterns</h3>
+<p>I also created the shotgun logic.</p>
+<p>The initial implementation allowed the spell to fire a configurable number of projectiles within a randomized angle.</p>
+<p>Later, I expanded the functionality to support fixed projectile patterns.</p>
+<p>This gave us more control over how the projectiles were distributed when fired and with it. This made it so that it became more than just a shotgun spread and it is now also used for missiles and other burst shots.</p>
+<p>From a visual perspective, it also meant that attacks could have more recognizable shapes.</p>
+<p>For example, a spell that consistently fires projectiles in a particular pattern could become easier for players to recognize compared with a completely random spread.</p>
+<p>The system was later integrated with the networked input system.</p>
+<p>However, I also ran into problems with burst-fire functionality.</p>
+<p>Depending on the direction the player was aiming, some projectiles would fire at unintended angles.</p>
+<p>The issue was later solved but it gave a pretty good lesson.This highlighted how technical issues could also affect clarity.</p>
+<p>If projectiles do not behave in the direction the player expects, the visual presentation becomes misleading, regardless of how readable the actual effects are.</p>
+<h3 id="4-6-ui-and-hud">4.6 UI and HUD</h3>
+<figure class="media" data-media-key="hud" data-caption="Stylized red targeting symbol and white ornamental HUD elements.">
+  <div class="media-frame"><div class="media-empty" role="note">Illustration · page 16</div></div>
+  <figcaption><span class="figure-index">FIG. 07</span> Targeting reticle and HUD asset concept</figcaption>
+</figure>
+<p>Another major part of my work involved creating UI elements for the game.</p>
+<p>Since Hexmachia is a fast-paced arena shooter, I wanted the HUD to provide important information without taking too much attention away from the combat. While our main inspiration for the HUD layout came from Armored Core 6, the HUD in that game is complicated and had more features than what we felt necessary for Hexmachia.</p>
+<p>I began by creating aiming reticles and later continued with the loadout screen and additional HUD assets.</p>
+<p>These included spell icons, equipment containers, spell previews, gear buttons, stat bars, and indicators for stamina and shields.</p>
+<figure class="media" data-media-key="loadout" data-caption="Two dark fantasy interface panels for gear and player information.">
+  <div class="media-frame"><div class="media-empty" role="note">Illustration · page 17</div></div>
+  <figcaption><span class="figure-index">FIG. 08</span> Equipment and information interface concepts</figcaption>
+</figure>
+<p>One of the challenges with the UI was finding a balance between the game&#x27;s aesthetic and its functionality.</p>
+<p>Since Hexmachia has an occult and magical theme, there was a lot of room to experiment with decorative elements and unusual shapes.</p>
+<p>However, the interface still needed to remain readable.</p>
+<p>A player should be able to recognize important information quickly without having to spend too much time looking away from the action.</p>
+<p>For example, stamina and shield indicators need to communicate how much of a resource remains.</p>
+<p>Spell icons, on the other hand, primarily need to communicate which spells are currently equipped.</p>
+<p>These are different types of information, and they do not necessarily need to be presented in the same way.</p>
+<p>This is where visual hierarchy becomes important.</p>
+<p>By organizing information based on its purpose and importance, it becomes easier to guide the player&#x27;s attention toward what they need to know.</p>
+<p>Although I did not conduct formal readability tests on the interface, it was something I considered throughout its design.</p>
+<h3 id="4-7-shield-break-impact-frame">4.7 Shield-Break Impact Frame</h3>
+<p>One of the more interesting effects I put together was an impact frame for when a player&#x27;s shield breaks.</p>
+<p>The purpose of this effect was to make the event feel significant and immediately recognizable.</p>
+<p>Since shield-breaking represents an important change in the player&#x27;s defensive state, I wanted it to feel different from an ordinary hit.</p>
+<p>An impact frame seemed like a suitable solution because it could briefly emphasize the moment.</p>
+<p>However, the first version turned out to be a little too intense.</p>
+<p>The effect was very aggressive visually, and I felt that it could become uncomfortable or distracting during gameplay.</p>
+<p>I eventually reworked it to reduce the intensity and make it less harsh.</p>
+<p>This was an interesting example of how more visual feedback does not necessarily mean better feedback.</p>
+<p>The purpose of the effect was to communicate something important, but making it too intense could end up creating another problem.</p>
+<p>It also raised some accessibility concerns, particularly regarding strong flashing effects.</p>
+<p>The goal was not to make the effect as noticeable as possible at any cost, but rather to make it clear enough for players to recognize without overwhelming them.</p>
+<p>This became one of the more useful lessons I took away from the project.</p>
+<h3 id="4-8-character-animation">4.8 Character Animation</h3>
+<div class="media-pair"><figure class="media" data-media-key="animation-cascadeur" data-caption="Grey untextured character posed in Cascadeur.">
+  <div class="media-frame"><div class="media-empty" role="note">Illustration · page 19</div></div>
+  <figcaption><span class="figure-index">FIG. 09</span> Character animation development in Cascadeur</figcaption>
+</figure>
+<figure class="media" data-media-key="animation-rig" data-caption="Grey witch character model floating with arms outstretched.">
+  <div class="media-frame"><div class="media-empty" role="note">Illustration · page 19</div></div>
+  <figcaption><span class="figure-index">FIG. 10</span> Witch character rig and floating pose</figcaption>
+</figure></div>
+<p>Animation was another area I spent a considerable amount of time working on.</p>
+<p>I began by creating a floating idle animation in Cascadeur.</p>
+<p>Later, once the character rig was available, I researched how to retarget the animations and integrate them into Unreal Engine.</p>
+<p>I created several directional movement animations. These were then imported into Unreal Engine and integrated using an Animation Blueprint and Blend Space.</p>
+<figure class="media" data-media-key="blendspace" data-caption="A sequence of directional movement animation asset thumbnails in Unreal Engine.">
+  <div class="media-frame"><div class="media-empty" role="note">Illustration · page 19</div></div>
+  <figcaption><span class="figure-index">FIG. 11</span> Movement animation assets in Unreal Engine</figcaption>
+</figure>
+<p>The Blend Space allowed the character to transition between different movement animations depending on the direction of movement.</p>
+<p>However, the initial implementation still needed some adjustments.</p>
+<p>One issue was how the animations behaved when the character slowed down.</p>
+<p>The character did not always visually communicate that they were decelerating.</p>
+<p>I therefore adjusted the Blend Space to make the character brake more naturally as their movement slowed down.</p>
+<p>This might seem like a relatively minor detail, but it is particularly important when it comes to Game Feel.</p>
+<p>If the character&#x27;s animation does not match how they are actually moving, the controls can feel disconnected from what the player sees.</p>
+<p>The animation should help communicate the character&#x27;s movement rather than contradict it.</p>
+<p>This is another example of how animation can serve a functional purpose beyond simply making a character look alive.</p>
+<h3 id="4-9-gameplay-ability-system">4.9 Gameplay Ability System</h3>
+<figure class="media" data-media-key="pilebunker" data-caption="Grey character model posed for animation over a grid floor.">
+  <div class="media-frame"><div class="media-empty" role="note">Illustration · page 21</div></div>
+  <figcaption><span class="figure-index">FIG. 12</span> Pilebunker animation development</figcaption>
+</figure>
+<p>One of the more complicated features I worked on was the Pilebunker ability.</p>
+<p>The Pilebunker is a melee attack inspired by Armored Core VI.</p>
+<p>The idea was to create an ability with two different methods of activation.</p>
+<p>A quick press would perform a faster attack with a longer dash but lower damage.</p>
+<p>Holding the input would instead charge the attack, increasing its damage while reducing its travel distance.</p>
+<p>This meant the ability needed to distinguish between a quick press and a held input.</p>
+<p>I began by setting up the Gameplay Ability System for the player and creating a dedicated Gameplay Ability for the Pilebunker.</p>
+<p>After some experimentation and troubleshooting, I managed to get both the quick and charged inputs working.</p>
+<p>I then separated the animations into two parts: charge-up and execution.</p>
+<p>This allowed me to control when the character was preparing the attack and when the attack would actually be performed.</p>
+<p>Later, I began implementing the dash functionality for the execution.</p>
+<p>The process involved coordinating several different systems, including input handling, animation montages, gameplay abilities, and character movement.</p>
+<p>From a clarity perspective, the difference between the two attacks was particularly interesting.</p>
+<p>The player needs to understand whether they are charging an attack or performing a quick one.</p>
+<p>The opponent should ideally also be able to recognize that difference and react accordingly.</p>
+<p>This is where animation and VFX can become especially useful.</p>
+<p>A charge-up animation can communicate that the character is preparing something, while the accompanying effects can reinforce the strength or state of the attack.</p>
+<p>In the end we ended up postponing the implementation of the Pilebunker and other GAS implementations due to time constraints.</p>
+</section>
+<section class="chapter" id="results" aria-labelledby="title-results">
+<h2 class="chapter-title" id="title-results"><span class="chapter-no" aria-hidden="true">05</span><span class="chapter-name">Results</span></h2>
+<h3 id="overview">Overview</h3>
+<figure class="media" data-media-key="results-overview" data-caption="A flooded ruins arena with stone pillars and a pink sunset sky.">
+  <div class="media-frame"><div class="media-empty" role="note">Illustration · page 23</div></div>
+  <figcaption><span class="figure-index">FIG. 13</span> The Hexmachia arena</figcaption>
+</figure>
+<p>Throughout the development of Hexmachia, I worked on several different systems that contributed to the game&#x27;s visual presentation and gameplay feedback.</p>
+<p>These included projectile effects, explosion systems, shaders, UI elements, character animations, and combat abilities.</p>
+<p>Although each system had its own technical challenges, they all contributed in different ways to the overall gameplay experience.</p>
+<p>The projectile effects helped establish the visual identities of the different schools of magic.</p>
+<p>The UI provided a way to present information about equipment, targeting, and character resources.</p>
+<p>The animation system helped communicate movement and attack preparation.</p>
+<p>Meanwhile, effects such as the shield-break impact frame and projectile impacts provided feedback for important gameplay events.</p>
+<h3 id="visual-effects">Visual Effects</h3>
+<div class="media-pair"><figure class="media" data-media-key="results-vfx-a" data-caption="A collection of luminous purple projectile effects in a gameplay scene.">
+  <div class="media-frame"><div class="media-empty" role="note">Illustration · page 24</div></div>
+  <figcaption><span class="figure-index">FIG. 14</span> Spell effects — example one</figcaption>
+</figure>
+<figure class="media" data-media-key="results-vfx-b" data-caption="Several glowing magical projectiles during gameplay.">
+  <div class="media-frame"><div class="media-empty" role="note">Illustration · page 24</div></div>
+  <figcaption><span class="figure-index">FIG. 15</span> Spell effects — example two</figcaption>
+</figure></div>
+<p>One of the main results of the project was the collection of visual effects created for the different schools of magic.</p>
+<p>Each school received effects intended to reflect its own identity.</p>
+<p>Some effects required more iteration than others, particularly the blood projectile.</p>
+<p>The changes made to its visibility demonstrated how relatively small adjustments to color, shape, and particle effects could influence how easily an attack could be seen.</p>
+<p>The projectile trail improvements also showed how controlling the timing of an effect could make it feel more natural.</p>
+<h3 id="ui-and-gameplay-feedback">UI and Gameplay Feedback</h3>
+<figure class="media" data-media-key="results-ui" data-caption="White occult-style HUD bars, icons, and indicators.">
+  <div class="media-frame"><div class="media-empty" role="note">Illustration · page 24</div></div>
+  <figcaption><span class="figure-index">FIG. 16</span> HUD and resource indicator assets</figcaption>
+</figure>
+<p>The HUD and loadout screen assets established a visual direction for presenting gameplay information.</p>
+<p>The shield-break effect was another important example.</p>
+<p>Its development showed how important it was to consider not only whether an effect was noticeable, but also whether its intensity was appropriate for the situation.</p>
+<h3 id="animation-and-combat">Animation and Combat</h3>
+<figure class="media" data-media-key="results-combat" data-caption="Hexmachia gameplay featuring the targeting reticle, spell effects, and resource bar.">
+  <div class="media-frame"><div class="media-empty" role="note">Illustration · page 25</div></div>
+  <figcaption><span class="figure-index">FIG. 17</span> Gameplay with HUD and spell effects</figcaption>
+</figure>
+<p>The animation work resulted in a directional locomotion system and several attack-related animations.</p>
+<p>Together, these systems demonstrated how Technical Art can support the presentation of gameplay actions.</p>
+<h3 id="answering-the-research-question">Answering the Research Question</h3>
+<p>So, how can Technical Art be leveraged for clarity in Game Production?</p>
+<p>Based on my work with Hexmachia, I found that Technical Art can contribute to clarity in several ways.</p>
+<p>It can help establish recognizable visual identities for attacks, communicate important gameplay events, organize information through UI, and reinforce gameplay actions through animation and effects.</p>
+<p>It can also help control how much visual information is being presented at any given moment.</p>
+<p>However, one of the more important things I learned was that adding more visual effects does not necessarily make something clearer.</p>
+<p>Sometimes improving clarity means reducing an effect, changing its timing, or making adjustments to the surrounding environment.</p>
+<p>While I did not conduct formal tests to measure improvements in readability, the development process gave me several practical examples of how Technical Art could be used to address problems related to visual communication.</p>
+</section>
+<section class="chapter" id="reflection" aria-labelledby="title-reflection">
+<h2 class="chapter-title" id="title-reflection"><span class="chapter-no" aria-hidden="true">06</span><span class="chapter-name">Reflection</span></h2>
+<h3 id="lessons-learned">Lessons Learned</h3>
+<p>One of the biggest things I learned throughout this project was that Technical Art is not just about making things look good.</p>
+<p>It is also about making sure that what the player sees makes sense.</p>
+<p>Since my main interest lies in Game Feel, I tend to focus a lot on how actions look and feel.</p>
+<p>I enjoy working with animations, effects, and other elements that make gameplay feel satisfying.</p>
+<p>However, while working on Hexmachia, I started paying more attention to how these elements communicate information.</p>
+<p>An effect might look impressive on its own, but that does not necessarily mean it works well during gameplay.</p>
+<p>Likewise, an animation might look good but still feel wrong if it does not match what the character is actually doing.</p>
+<p>This made me think more about the relationship between gameplay functionality and visual presentation.</p>
+<p>I also learned that relatively small changes could sometimes make a noticeable difference.</p>
+<p>Adjusting the blood projectile&#x27;s colors, allowing projectile trails to finish naturally, and improving the braking animations were all examples of this.</p>
+<p>None of these changes required completely rebuilding the systems, but they improved how the actions were presented.</p>
+<h3 id="challenges-and-limitations">Challenges and Limitations</h3>
+<p>One of the biggest challenges was the limited timeframe.</p>
+<p>With only eight weeks to develop the game, there was a lot of work that needed to be done.</p>
+<p>A considerable amount of time was spent establishing systems, integrating features, and troubleshooting technical problems.</p>
+<p>The Angelscript setup was one example of something that consumed more resources than expected.</p>
+<p>The Gameplay Ability System also required time to learn and implement, particularly when working with the Pilebunker. And in the end we did not have time to fully integrate it into the game.</p>
+<p>Another challenge was that some features depended on other systems being functional before they could be properly tested.</p>
+<p>For example, certain effects needed to be integrated with the combat and networking systems before they could be evaluated during gameplay.</p>
+<p>This occasionally meant having to work with temporary solutions or revisit features later.</p>
+<p>One limitation of my research was that I did not conduct structured readability testing.</p>
+<p>Most of my decisions were based on observation, experimentation, and my understanding of Game Feel.</p>
+<p>While this was useful for the development process, it also meant that I could not objectively measure how much a particular change improved clarity.</p>
+<h3 id="what-i-would-do-differently">What I Would Do Differently</h3>
+<p>If I were to start the project again, I would probably spend more time establishing guidelines for the visual effects and UI earlier in production.</p>
+<p>Rather than developing each effect individually, I would try to establish a more consistent approach to how different kinds of gameplay information should be communicated.</p>
+<p>For example, attacks could follow certain visual principles depending on whether they are projectiles, charged attacks, or melee abilities.</p>
+<p>I would also like to spend more time testing how effects behave when several of them are active simultaneously.</p>
+<p>Something that looks perfectly readable on its own might become difficult to distinguish when combined with other effects.</p>
+<p>Having a dedicated test environment for this could be useful.</p>
+<p>Another thing I would like to include is more structured playtesting.</p>
+<p>Even simple tests where players are asked to recognize different attacks or identify when a shield breaks could provide useful feedback.</p>
+<p>This would make it easier to evaluate whether the changes I made actually improved clarity rather than relying primarily on my own observations.</p>
+<h3 id="future-development">Future Development</h3>
+<p>There are several things I would like to explore further.</p>
+<p>One idea would be to investigate how visual effects could dynamically adjust depending on what is happening during gameplay.</p>
+<p>For example, less important effects could potentially become less prominent when several more important gameplay events are happening at once.</p>
+<p>Another interesting area would be exploring how different forms of feedback could reinforce one another.</p>
+<p>A charged attack, for example, could communicate its current state through animation, VFX, and UI simultaneously.</p>
+<p>I would also like to investigate accessibility further, particularly how effects could communicate information without relying too heavily on flashing lights or color alone.</p>
+<p>These are areas that I think could be particularly valuable when working with fast-paced action games.</p>
+<h3 id="conclusion">Conclusion</h3>
+<p>Working on Hexmachia gave me the opportunity to explore several different aspects of Technical Art and how they relate to Game Feel and gameplay clarity.</p>
+<p>Throughout development, I worked with visual effects, animation, UI, shaders, and gameplay systems, each presenting different challenges and opportunities.</p>
+<p>One of the most important things I took away from the project was that visual clarity is not necessarily about making everything more visible or reducing the amount of visual spectacle.</p>
+<p>Instead, it is about making sure that the player can recognize and understand important information even when a lot is happening at once.</p>
+<p>Technical Art provides several tools and techniques for achieving this, whether through the visual identity of an attack, the timing of an effect, the layout of an interface, or the relationship between animation and gameplay.</p>
+<p>While there is still a lot more I would like to explore within the subject, the project has given me a better understanding of how Technical Art can be used not only to improve the appearance and feel of a game, but also to make the gameplay itself easier to understand.</p>
+<p>And ultimately, I think that is one of the more interesting aspects of Technical Art: creating something that not only looks and feels good, but also serves a purpose.</p>
+</section>
+</main>
+    <footer class="footer"><span class="footer-ornament" aria-hidden="true">✦</span><p>HEXMACHIA <span aria-hidden="true">·</span> NEO LAWRENCE GARCIA VELAZCO <span aria-hidden="true">·</span> 2026</p><a href="#top">Back to top ↑</a></footer>
+  </div>
+</body>
+</html>
